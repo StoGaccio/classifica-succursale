@@ -97,11 +97,12 @@ async function ricaricaAdmin() {
 function renderScelta() {
   const totali = new Map(calcolaClassifica(dati.classi, dati.punti).map(r => [r.id, r.totale]));
   const el = $('scelta-classi');
-  el.innerHTML = [1, 2].map(p => `
+  const anni = [...new Set(dati.classi.map(c => c.nome[0]))].sort();
+  el.innerHTML = anni.map(a => `
     <div class="gruppo-piano">
-      <span class="gruppo-nome">${p}° piano</span>
+      <span class="gruppo-nome">${{ 1: 'Prime', 2: 'Seconde', 3: 'Terze', 4: 'Quarte', 5: 'Quinte' }[a] || a + '° anno'}</span>
       <div class="gruppo-classi">
-        ${dati.classi.filter(c => c.piano === p).map(c => `
+        ${dati.classi.filter(c => c.nome[0] === a).sort((x, y) => nomeClasse(x).localeCompare(nomeClasse(y))).map(c => `
           <button type="button" class="classe-btn" data-id="${esc(c.id)}" aria-pressed="${scelte.has(c.id)}">
             <span>${esc(nomeClasse(c))}</span><small>${totali.get(c.id)} pt</small>
           </button>`).join('')}
