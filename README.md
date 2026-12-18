@@ -14,7 +14,7 @@ Sito statico su GitHub Pages, dati e accessi su Supabase. La pagina pubblica si 
    insert into public.admin (user_id, email)
    select id, email from auth.users where email = 'tua@email.it';
    ```
-5. In **Project Settings > API** copia *Project URL* e la chiave *anon* / *publishable* dentro `js/config.js`. Quella chiave è pensata per stare nel browser: i permessi sono garantiti dalle regole del database.
+5. Copia in `js/config.js` l'URL del progetto (`https://<riferimento>.supabase.co`, senza `/rest/v1/`) e la *publishable key* (`sb_publishable_...`, oppure la vecchia `anon`). Si trovano col pulsante **Connect** in alto nel progetto, o in **Project Settings > API Keys**. Quella chiave è pensata per stare nel browser: i permessi sono garantiti dalle regole del database. Non usare mai la *secret* / `service_role`.
 6. In **Authentication > URL Configuration** metti come *Site URL* l'indirizzo GitHub Pages del sito.
 
 Gli altri admin si aggiungono dal sito, sezione *Account admin*. Se in **Authentication > Providers > Email** è attiva la conferma email, i nuovi account devono confermare prima di poter entrare; se la disattivi entrano subito.
