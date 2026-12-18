@@ -69,7 +69,7 @@
 /* schermata di accesso: modulo al centro della pagina */
 .admin:has(> .login:not([hidden])) {
   max-width: none;
-  min-height: calc(100vh - 52px);
+  min-height: calc(100vh - 112px);
   align-content: center;
   padding-bottom: 12vh;
 }
