@@ -60,7 +60,19 @@
   text-transform: uppercase;
 }
 
-.login { max-width: 380px; }
+.login {
+  justify-self: center;
+  width: 100%;
+  max-width: 380px;
+}
+
+/* schermata di accesso: modulo al centro della pagina */
+.admin:has(> .login:not([hidden])) {
+  max-width: none;
+  min-height: calc(100vh - 52px);
+  align-content: center;
+  padding-bottom: 12vh;
+}
 
 /* moduli */
 
