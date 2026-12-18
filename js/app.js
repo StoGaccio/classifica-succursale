@@ -1,4 +1,4 @@
-import { sb, configurato, caricaDati, calcolaClassifica, nomeClasse, INDIRIZZI, segno, fmtData, esc } from './db.js';
+import { sb, configurato, caricaDati, calcolaClassifica, nomeClasse, INDIRIZZI, segno, fmtData, esc } from './db.js?v=6';
 
 const $ = id => document.getElementById(id);
 const elClassifica = $('classifica');
@@ -47,8 +47,7 @@ function renderCapolista(righe) {
   if (righe.every(r => r.totale === 0)) {
     el.innerHTML = `
       <p class="cl-etichetta">In testa</p>
-      <p class="cl-nome">0</p>
-      <p class="cl-testo">Ancora nessun punto assegnato. Le ${righe.length} classi partono tutte alla pari.</p>`;
+      <p class="cl-nome">0</p>`;
     return;
   }
 

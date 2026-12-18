@@ -1,6 +1,6 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
-import { sb, configurato, caricaDati, calcolaClassifica, nomeClasse, segno, fmtData, esc } from './db.js';
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js?v=6';
+import { sb, configurato, caricaDati, calcolaClassifica, nomeClasse, segno, fmtData, esc } from './db.js?v=6';
 
 const $ = id => document.getElementById(id);
 

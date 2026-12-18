@@ -27,3 +27,5 @@ Gli altri admin si aggiungono dal sito, sezione *Account admin*. Se in **Authent
 - `supabase/schema.sql`: database
 
 Per provarlo in locale serve un server (i moduli JS non funzionano aprendo il file direttamente), ad esempio `python -m http.server`.
+
+Dopo ogni modifica a CSS o JS aumenta il numero `?v=` in `index.html`, `admin/index.html` e negli `import` dei file in `js/`, altrimenti i browser continuano a usare i file vecchi per qualche minuto.
