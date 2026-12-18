@@ -1,4 +1,4 @@
-import { sb, configurato, caricaDati, calcolaClassifica, nomeClasse, INDIRIZZI, pianoEsteso, segno, fmtData, esc } from './db.js';
+import { sb, configurato, caricaDati, calcolaClassifica, nomeClasse, INDIRIZZI, segno, fmtData, esc } from './db.js';
 
 const $ = id => document.getElementById(id);
 const elClassifica = $('classifica');
@@ -70,7 +70,6 @@ function renderCapolista(righe) {
     <p class="cl-etichetta">In testa</p>
     <p class="cl-nome">${esc(nomeClasse(primo))}</p>
     <p class="cl-testo">
-      ${INDIRIZZI[primo.indirizzo]}, aula ${primo.aula} al ${pianoEsteso(primo.piano)}.
       <b>${primo.totale} punti</b>, ${distacco === 1 ? 'uno' : distacco} in più della ${esc(nomeClasse(secondo))}.
     </p>`;
 }
@@ -82,7 +81,7 @@ function nuovaRiga(c) {
     <span class="pos"></span>
     <span class="chi">
       <span class="nome">${esc(nomeClasse(c))}</span>
-      <span class="meta">${INDIRIZZI[c.indirizzo]} · aula ${c.aula}, ${c.piano}° piano</span>
+      <span class="meta">${INDIRIZZI[c.indirizzo]}</span>
     </span>
     <span class="trend"></span>
     <span class="tot"><span class="num"></span><span class="pt">pt</span></span>`;

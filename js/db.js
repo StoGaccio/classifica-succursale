@@ -6,8 +6,7 @@ export const sb = configurato ? createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
 export const INDIRIZZI = { SA: 'Scienze applicate', S: 'Scientifico', SU: 'Scienze umane' };
 
-export const nomeClasse = c => `${c.nome} ${c.indirizzo}`;
-export const pianoEsteso = p => (p === 1 ? 'primo piano' : 'secondo piano');
+export const nomeClasse = c => `${c.nome}${c.indirizzo}`;
 export const segno = n => (n > 0 ? `+${n}` : `\u2212${Math.abs(n)}`);
 
 export function calcolaClassifica(classi, punti) {
