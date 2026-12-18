@@ -36,7 +36,6 @@ function render() {
 
   renderCapolista(ora);
   renderClassifica(ora, posPrima);
-  renderPiani(ora);
   renderStorico(punti, classi);
   primoRender = false;
 }
@@ -133,33 +132,6 @@ function renderClassifica(righe, posPrima) {
     const dy = da - li.getBoundingClientRect().top;
     if (dy) li.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.2,.7,.2,1)' });
   }
-}
-
-function renderPiani(righe) {
-  const el = $('piani');
-  const piani = [1, 2].map(p => {
-    const cl = righe.filter(r => r.piano === p);
-    const tot = cl.reduce((s, r) => s + r.totale, 0);
-    return { p, n: cl.length, tot, media: cl.length ? tot / cl.length : 0 };
-  });
-  const [a, b] = piani;
-  const pa = Math.max(0, a.tot), pb = Math.max(0, b.tot);
-  const media = m => m.toLocaleString('it-IT', { maximumFractionDigits: 1 });
-
-  el.hidden = false;
-  el.innerHTML = `
-    <div class="blocco-testa"><h2>Piano contro piano</h2></div>
-    <div class="pp">
-      ${piani.map(x => `
-        <div class="pp-lato${x.tot > (x === a ? b : a).tot ? ' avanti' : ''}">
-          <span class="pp-nome">${x.p === 1 ? 'Primo' : 'Secondo'} piano</span>
-          <span class="pp-num">${x.tot}</span>
-          <span class="pp-meta">${x.n} classi · media ${media(x.media)}</span>
-        </div>`).join('')}
-    </div>
-    <div class="pp-barra" aria-hidden="true">
-      <span style="flex-grow:${pa + pb ? pa : 1}"></span><span style="flex-grow:${pa + pb ? pb : 1}"></span>
-    </div>`;
 }
 
 // assegnazioni fatte insieme (stesso motivo e punteggio, a pochi secondi l'una dall'altra) diventano una riga sola

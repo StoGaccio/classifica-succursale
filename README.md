@@ -1,6 +1,6 @@
 # Classifica della succursale
 
-Classifica del torneo tra le classi della sede succursale (P.le 2 Agosto), a.s. 2026/27.
+Classifica del torneo tra le classi della sede succursale, a.s. 2026/27.
 
 Sito statico su GitHub Pages, dati e accessi su Supabase. La pagina pubblica si aggiorna da sola quando vengono assegnati punti; da `/admin` si assegnano o annullano punti e si gestiscono gli account.
 
