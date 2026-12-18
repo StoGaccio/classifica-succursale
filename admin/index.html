@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Area admin · Classifica della succursale</title>
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="pagina-admin">
+  <header class="admin-testa">
+    <a href="../" class="admin-titolo">Classifica della succursale</a>
+    <span class="admin-tag">Area admin</span>
+    <span class="admin-utente" id="utente" hidden>
+      <span id="email-utente"></span>
+      <button type="button" class="btn-testo" id="esci">Esci</button>
+    </span>
+  </header>
+
+  <main class="admin">
+    <p class="msg errore" id="msg-config" hidden>Il sito non è ancora collegato a Supabase: compila js/config.js.</p>
+
+    <section class="pannello login" id="login" hidden>
+      <h1 class="admin-h1">Accesso</h1>
+      <form id="form-login" class="modulo">
+        <label>Email
+          <input type="email" name="email" required autocomplete="username">
+        </label>
+        <label>Password
+          <input type="password" name="password" required autocomplete="current-password">
+        </label>
+        <button class="btn">Entra</button>
+        <p class="msg" id="msg-login" role="alert"></p>
+      </form>
+    </section>
+
+    <div id="area" hidden>
+      <section class="pannello">
+        <h2>Assegna punti</h2>
+        <form id="form-punti" class="modulo">
+          <fieldset>
+            <legend>
+              Classi
+              <span class="sel-rapida">
+                <button type="button" class="btn-testo" data-sel="tutte">tutte</button>
+                <button type="button" class="btn-testo" data-sel="nessuna">nessuna</button>
+              </span>
+            </legend>
+            <div id="scelta-classi" class="scelta-classi"></div>
+          </fieldset>
+
+          <div class="riga-campi">
+            <label class="campo-punti">Punti
+              <input type="number" name="punti" id="punti" step="1" value="1" required>
+            </label>
+            <div class="rapidi" aria-label="Punteggi rapidi">
+              <button type="button" data-p="-1">&minus;1</button>
+              <button type="button" data-p="1">+1</button>
+              <button type="button" data-p="2">+2</button>
+              <button type="button" data-p="3">+3</button>
+              <button type="button" data-p="5">+5</button>
+              <button type="button" data-p="10">+10</button>
+            </div>
+          </div>
+          <small class="nota">Un numero negativo toglie punti.</small>
+
+          <label>Motivo
+            <input type="text" name="motivo" list="motivi" maxlength="120" required placeholder="es. Calcetto, semifinale">
+          </label>
+          <datalist id="motivi"></datalist>
+
+          <button class="btn" id="btn-assegna">Assegna</button>
+          <p class="msg" id="msg-punti" role="status"></p>
+        </form>
+      </section>
+
+      <section class="pannello">
+        <h2>Storico</h2>
+        <div class="tab-wrap">
+          <table class="tab">
+            <thead>
+              <tr><th>Quando</th><th>Classe</th><th>Punti</th><th>Motivo</th><th>Da</th><th></th></tr>
+            </thead>
+            <tbody id="storico"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="pannello">
+        <h2>Account admin</h2>
+        <ul class="lista-admin" id="lista-admin"></ul>
+        <form id="form-admin" class="modulo modulo-admin">
+          <label>Email
+            <input type="email" name="email" required autocomplete="off">
+          </label>
+          <label>Password
+            <input type="password" name="password" minlength="6" autocomplete="new-password" placeholder="almeno 6 caratteri">
+          </label>
+          <button class="btn">Aggiungi</button>
+          <p class="msg" id="msg-admin" role="status"></p>
+        </form>
+        <p class="nota">Se la persona ha già un account, basta l'email: la password si lascia vuota.</p>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="../js/admin.js"></script>
+</body>
+</html>

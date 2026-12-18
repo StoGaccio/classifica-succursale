@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classifica della succursale</title>
+  <meta name="description" content="La classifica del torneo tra le classi della sede succursale, aggiornata in diretta.">
+  <meta name="theme-color" content="#151012">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="testata">
+    <p class="riga-info">
+      <span>Sede succursale</span>
+      <span>P.le 2 Agosto</span>
+      <span>a.s. 2026/27</span>
+    </p>
+    <h1>
+      <span class="h1-grande">Classifica</span>
+      <span class="h1-sotto">della succursale</span>
+    </h1>
+  </header>
+
+  <section class="capolista" id="capolista" aria-live="polite">
+    <p class="cl-etichetta">In testa</p>
+    <p class="cl-nome">&nbsp;</p>
+    <p class="cl-testo">Carico la classifica&hellip;</p>
+  </section>
+
+  <main class="contenuto">
+    <section class="blocco blocco-classifica">
+      <div class="blocco-testa">
+        <h2>Classifica</h2>
+        <span class="stato" id="stato"></span>
+      </div>
+      <ol class="classifica" id="classifica"></ol>
+    </section>
+
+    <section class="blocco" id="piani" hidden></section>
+
+    <section class="blocco">
+      <div class="blocco-testa">
+        <h2>Ultimi punti</h2>
+      </div>
+      <ul class="storico" id="storico"></ul>
+      <button type="button" class="btn-testo altro" id="altro" hidden>Mostra tutto lo storico</button>
+    </section>
+  </main>
+
+  <footer class="piede">
+    <span>Torneo tra le classi della sede succursale</span>
+    <a href="admin/">Area admin</a>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
